@@ -1,0 +1,93 @@
+<main class="container">
+  <h1>Kia – Document Upload</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <section class="card">
+      <h2>Claim Details</h2>
+      <div class="grid">
+        @for (f of headerFields; track f.key) {
+          <label>
+            <span>{{ f.label }} <em>({{ f.key }})</em></span>
+            <input [formControlName]="f.key" type="text" />
+            @if (errorFor(f.key)) { <small class="err-text">{{ errorFor(f.key) }}</small> }
+          </label>
+        }
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-head">
+        <h2>Documents ({{ attachedCount }} attached)</h2>
+        <small class="muted">Max {{ maxMb }} MB each · images or PDF</small>
+      </div>
+      @if (fileError()) { <p class="error-text">{{ fileError() }}</p> }
+
+      <div class="docs">
+        @for (d of docTypes; track d.key) {
+          <div class="doc" [class.attached]="docs()[d.key]">
+            <div class="doc-head">
+              <strong>{{ d.label }}</strong>
+              <em>Doc{{ d.key }}…</em>
+            </div>
+
+            @if (docs()[d.key]; as s) {
+              <div class="chip">
+                <span class="name" [title]="s.fileName">📎 {{ s.fileName }}</span>
+                <span class="size">{{ s.sizeKb }} KB</span>
+              </div>
+              <label class="mini">
+                <span>Definition</span>
+                <input type="text" [value]="s.definition"
+                       (input)="setDefinition(d.key, $any($event.target).value)" />
+              </label>
+              <button type="button" class="danger" (click)="removeDoc(d.key)">Remove</button>
+            } @else {
+              <input class="file" type="file" [accept]="accept" (change)="onFile(d.key, $event)" />
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (formError()) { <p class="error-text">{{ formError() }}</p> }
+
+    <div class="actions">
+      <button type="submit" class="primary" [disabled]="loading()">
+        {{ loading() ? 'Uploading…' : 'Upload' }}
+      </button>
+      <button type="button" (click)="fillSample()">Fill Sample IDs</button>
+      <button type="button" (click)="reset()">Clear</button>
+      <button type="button" (click)="showJson.set(!showJson())">{{ showJson() ? 'Hide' : 'Show' }} JSON</button>
+      <button type="button" (click)="copyJson()">{{ copied() ? '✔ Copied' : 'Copy JSON' }}</button>
+      <button type="button" (click)="toggleImport()">Paste JSON</button>
+    </div>
+  </form>
+
+  @if (importOpen()) {
+    <section class="card">
+      <h2>Paste JSON to fill the form</h2>
+      <textarea rows="10" placeholder='{ "InsClaimNo": "...", "DocPreInvoiceContent": "..." }'
+        [value]="importText()" (input)="importText.set($any($event.target).value)"></textarea>
+      @if (importError()) { <p class="error-text">{{ importError() }}</p> }
+      <div class="actions">
+        <button type="button" (click)="pasteFromClipboard()">Paste from clipboard</button>
+        <button type="button" class="primary" (click)="applyJson()" [disabled]="!importText().trim()">Apply to form</button>
+        <button type="button" (click)="toggleImport()">Cancel</button>
+      </div>
+    </section>
+  }
+
+  @if (showJson()) {
+    <section class="card">
+      <h2>Request JSON (base64 shortened for display)</h2>
+      <pre>{{ previewJson }}</pre>
+    </section>
+  }
+
+  @if (status()) {
+    <section class="card" [class.err]="isError()">
+      <h2>Response — {{ status() }}</h2>
+      <pre>{{ responseBody() }}</pre>
+    </section>
+  }
+</main>

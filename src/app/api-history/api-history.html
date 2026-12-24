@@ -1,0 +1,126 @@
+<div class="history-container">
+
+  <div class="history-header">
+    <div>
+      <h2>API Request & Response History</h2>
+      <p>Monitor OEM API transactions</p>
+    </div>
+
+    <button class="clear-btn" (click)="clearHistory()">
+      Clear History
+    </button>
+  </div>
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Search API or claim number"
+      [(ngModel)]="searchText">
+
+    <select [(ngModel)]="selectedOem">
+      <option value="ALL">All OEMs</option>
+      <option value="KIA">KIA</option>
+      <option value="TOYOTA">Toyota</option>
+      <option value="LEXUS">Lexus</option>
+      <option value="TATA">Tata</option>
+      <option value="MAHINDRA">Mahindra</option>
+      <option value="RE">Royal Enfield</option>
+    </select>
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="ALL">All Statuses</option>
+      <option value="Success">Success</option>
+      <option value="Failed">Failed</option>
+    </select>
+
+  </div>
+
+  <div class="table-wrapper">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Date & Time</th>
+          <th>OEM</th>
+          <th>API</th>
+          <th>Method</th>
+          <th>HTTP Status</th>
+          <th>Duration</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let record of filteredRecords">
+
+          <td>
+            {{ record.timestamp | date:'dd/MM/yyyy HH:mm:ss' }}
+          </td>
+
+          <td>{{ record.oem }}</td>
+
+          <td>{{ record.apiName }}</td>
+
+          <td>{{ record.method }}</td>
+
+          <td>{{ record.httpStatus }}</td>
+
+          <td>{{ record.durationMs }} ms</td>
+
+          <td>
+            <span
+              [class.success]="record.status === 'Success'"
+              [class.failed]="record.status === 'Failed'">
+
+              {{ record.status }}
+
+            </span>
+          </td>
+
+          <td>
+            <button (click)="viewDetails(record)">
+              View
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="filteredRecords.length === 0">
+          <td colspan="8">
+            No API history found.
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <div *ngIf="selectedRecord as record" class="details-card">
+
+    <div class="details-header">
+      <h3>API Transaction Details</h3>
+
+      <button (click)="closeDetails()">
+        Close
+      </button>
+    </div>
+
+    <p><strong>API:</strong> {{ record.apiName }}</p>
+    <p><strong>URL:</strong> {{ record.url }}</p>
+    <p><strong>HTTP Status:</strong> {{ record.httpStatus }}</p>
+
+    <h4>Request Metadata</h4>
+    <pre>{{ formatJson(record.request) }}</pre>
+
+    <h4>Response Metadata</h4>
+    <pre>{{ formatJson(record.response) }}</pre>
+
+  </div>
+
+</div>

@@ -1,0 +1,36 @@
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; font-family: Segoe UI, Arial, sans-serif; }
+h1 { font-size: 1.6rem; margin-bottom: 16px; }
+h2 { font-size: 1.1rem; margin: 0 0 12px; }
+.card { background: #fff; border: 1px solid #dde1e6; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+label { display: flex; flex-direction: column; font-size: 0.8rem; color: #555; gap: 4px; }
+label em, .doc-head em { color: #98a2b3; font-style: normal; font-size: 0.72rem; }
+input[type=text] { padding: 8px 10px; border: 1px solid #c3c9d0; border-radius: 4px; font-size: 0.9rem; }
+input[type=text]:focus { outline: 2px solid #1f6feb55; border-color: #1f6feb; }
+.row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 12px; flex-wrap: wrap; }
+.muted { color: #98a2b3; }
+
+.docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.doc { border: 1px dashed #c3c9d0; border-radius: 8px; padding: 12px; background: #f9fafb;
+  display: flex; flex-direction: column; gap: 8px; }
+.doc.attached { border-style: solid; border-color: #12b76a; background: #f6fef9; }
+.doc-head { display: flex; justify-content: space-between; align-items: baseline; }
+.file { font-size: 0.8rem; }
+.chip { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; }
+.chip .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip .size { color: #667085; flex-shrink: 0; }
+.mini { font-size: 0.72rem; }
+.mini input { padding: 5px 8px; font-size: 0.82rem; }
+
+.actions { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+button { padding: 8px 16px; border: 1px solid #b6bcc4; background: #fff; border-radius: 4px; cursor: pointer; }
+button.primary { background: #1f6feb; color: #fff; border-color: #1f6feb; }
+button.danger { color: #b42318; border-color: #f0b8b3; padding: 5px 10px; align-self: flex-start; font-size: 0.8rem; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #c3c9d0; border-radius: 4px;
+  font-family: Consolas, monospace; font-size: 0.85rem; margin-bottom: 8px; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 6px; overflow: auto; max-height: 400px; margin: 0; }
+.err { border-color: #b42318; }
+.err h2 { color: #b42318; }
+.err-text, .error-text { color: #b42318; }
+.error-text { margin: 0 0 8px; }

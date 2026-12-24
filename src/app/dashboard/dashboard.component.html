@@ -1,0 +1,68 @@
+<div class="dash">
+
+  <!-- Hero -->
+  <header class="hero">
+    <div>
+      <p class="date">{{ today }}</p>
+      <h1>{{ greeting }}, {{ auth.user() }} 👋</h1>
+      <p class="sub">Pick an OEM below to submit claims, estimates, payments and documents.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>{{ groups.length }}</strong><span>OEM partners</span></div>
+      <div class="stat"><strong>{{ totalScreens }}</strong><span>Services</span></div>
+    </div>
+  </header>
+
+  <!-- Search + OEM filter chips -->
+  <div class="toolbar">
+    <div class="search">
+      <span>🔎</span>
+      <input type="text" placeholder="Search services, e.g. “document” or “claim”…"
+             [value]="query()" (input)="onSearch($event)" />
+      @if (query()) { <button type="button" class="x" (click)="query.set('')" aria-label="Clear search">✕</button> }
+    </div>
+
+    <div class="chips">
+      <button type="button" class="chip" [class.on]="selected() === 'all'" (click)="select('all')">All</button>
+      @for (g of groups; track g.id) {
+        <button type="button" class="chip" [class.on]="selected() === g.id"
+                [style.--accent]="g.color" (click)="select(g.id)">
+          <i class="dot"></i>{{ g.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- OEM panels -->
+  @for (g of visible(); track g.id) {
+    <section class="panel" [style.--accent]="g.color">
+      <div class="panel-head">
+        <div class="badge">{{ g.icon }}</div>
+        <div class="titles">
+          <h2>{{ g.label }}</h2>
+          <p>{{ g.tagline }}</p>
+        </div>
+        <span class="count">{{ g.items.length }} {{ g.items.length === 1 ? 'service' : 'services' }}</span>
+      </div>
+
+      <div class="tiles">
+        @for (i of g.items; track i.path) {
+          <a class="tile" [routerLink]="[g.basePath, i.path]">
+            <span class="ico">{{ i.icon }}</span>
+            <span class="txt">
+              <strong>{{ i.label }}</strong>
+              <small>{{ i.desc }}</small>
+            </span>
+            <span class="go">→</span>
+          </a>
+        }
+      </div>
+    </section>
+  } @empty {
+    <div class="empty">
+      <p>No services match “{{ query() }}”.</p>
+      <button type="button" (click)="clear()">Reset filters</button>
+    </div>
+  }
+</div>

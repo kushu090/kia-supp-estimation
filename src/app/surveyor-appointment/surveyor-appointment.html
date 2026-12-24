@@ -1,0 +1,186 @@
+<div class="appointment-container">
+
+  <div class="form-card">
+
+    <div class="form-header">
+      <h2>Surveyor Appointment</h2>
+      <p>OEM Claims Portal | Surveyor Appointment Service</p>
+    </div>
+
+    <form #appointmentForm="ngForm"
+          (ngSubmit)="submitAppointment()">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Insurance Claim Number</label>
+          <input
+            name="InsClaimNo"
+            [(ngModel)]="formData.InsClaimNo"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Insurance Policy Number</label>
+          <input
+            name="InsPolicyNo"
+            [(ngModel)]="formData.InsPolicyNo"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>VIS Claim Number</label>
+          <input
+            name="VISoFClaimNo"
+            [(ngModel)]="formData.VISoFClaimNo"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Estimate Number</label>
+          <input
+            name="EstimateNo"
+            [(ngModel)]="formData.EstimateNo"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Estimate Version</label>
+          <input
+            name="EstimateVersion"
+            [(ngModel)]="formData.EstimateVersion">
+        </div>
+
+        <div class="form-group">
+          <label>Surveyor Name</label>
+          <input
+            name="SurveyorName"
+            [(ngModel)]="formData.SurveyorName"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input
+            name="MobileNo"
+            [(ngModel)]="formData.MobileNo"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Email ID</label>
+          <input
+            type="email"
+            name="EmailID"
+            [(ngModel)]="formData.EmailID"
+            required
+            email>
+        </div>
+
+        <div class="form-group">
+          <label>Appointment Date (MM/DD/YYYY)</label>
+          <input
+            name="SurveyorAppointmentDate"
+            [(ngModel)]="formData.SurveyorAppointmentDate"
+            placeholder="07/01/2025"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Appointment Time (HH:mm)</label>
+          <input
+            type="time"
+            name="SurveyorAppointmentTime"
+            [(ngModel)]="formData.SurveyorAppointmentTime"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label>Mode of Survey</label>
+          <select
+            name="ModeofSurvey"
+            [(ngModel)]="formData.ModeofSurvey">
+
+            <option [ngValue]="null">Not Specified</option>
+            <option value="Physical">Physical</option>
+            <option value="Virtual">Virtual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Claim Provision</label>
+          <input
+            type="number"
+            name="ClaimProvision"
+            [(ngModel)]="formData.ClaimProvision"
+            min="0"
+            required>
+        </div>
+
+      </div>
+
+      <div class="button-group">
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="appointmentForm.invalid || loading">
+
+          {{ loading ? 'Submitting...' : 'Submit Appointment' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="json-btn"
+          (click)="toggleJson()">
+
+          {{ showJson ? 'Hide JSON' : 'Show JSON' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="copy-btn"
+          (click)="copyJson()">
+
+          Copy JSON
+
+        </button>
+
+        <button
+          type="button"
+          class="reset-btn"
+          (click)="resetForm()">
+
+          Reset
+
+        </button>
+
+      </div>
+
+    </form>
+
+    <div *ngIf="showJson" class="json-preview">
+      <h3>Request JSON</h3>
+      <pre>{{ jsonPayload }}</pre>
+    </div>
+
+    <div *ngIf="message" class="success-message">
+      {{ message }}
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="apiResponse !== null" class="response-section">
+      <h3>API Response</h3>
+      <pre>{{ apiResponse | json }}</pre>
+    </div>
+
+  </div>
+
+</div>

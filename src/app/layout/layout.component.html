@@ -1,0 +1,100 @@
+<div class="shell">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      🚘 OEM Claims Portal
+    </div>
+
+    <nav>
+
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active">
+        🏠 Dashboard
+      </a>
+
+      <div class="menu-heading">
+        OEM APPLICATIONS
+      </div>
+
+      @for (group of navGroups; track group.id) {
+
+        <div class="oem-group">
+
+          <button
+            type="button"
+            class="oem-toggle"
+            (click)="toggleGroup(group.id)"
+            [attr.aria-expanded]="isExpanded(group.id)">
+
+            <span>
+              {{ group.icon }} {{ group.label }}
+            </span>
+
+            <span>
+              {{ isExpanded(group.id) ? '▼' : '▶' }}
+            </span>
+
+          </button>
+
+          @if (isExpanded(group.id)) {
+
+            <div class="submenu">
+
+              @for (item of group.items; track item.path) {
+
+                <a
+                  [routerLink]="[group.basePath, item.path]"
+                  routerLinkActive="active">
+
+                  {{ item.icon }} {{ item.label }}
+
+                </a>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </nav>
+
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+
+      <div class="page-title">
+        OEM Claims Management
+      </div>
+
+      <div class="user-section">
+
+        <span>
+          Signed in as
+          <strong>{{ auth.user() || 'User' }}</strong>
+        </span>
+
+        <button
+          type="button"
+          (click)="logout()">
+          Logout
+        </button>
+
+      </div>
+
+    </header>
+
+    <section class="content">
+      <router-outlet />
+    </section>
+
+  </div>
+
+</div>

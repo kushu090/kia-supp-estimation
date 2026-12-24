@@ -1,0 +1,54 @@
+<main class="container">
+  <h1>Physical Invoice</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <section class="card">
+      <h2>Invoice Details</h2>
+      <div class="grid">
+        @for (f of fields; track f.key) {
+          <label>
+            <span>{{ f.label }} <em>({{ f.key }})</em></span>
+            <input [formControlName]="f.key" type="text" [placeholder]="f.hint" />
+            @if (errorFor(f.key)) { <small class="err-text">{{ errorFor(f.key) }}</small> }
+          </label>
+        }
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="primary" [disabled]="loading()">
+        {{ loading() ? 'Submitting…' : 'Submit' }}
+      </button>
+      <button type="button" (click)="loadSample()">Load Sample</button>
+      <button type="button" (click)="reset()">Clear</button>
+      <button type="button" (click)="showJson.set(!showJson())">{{ showJson() ? 'Hide' : 'Show' }} JSON</button>
+      <button type="button" (click)="copyJson()">{{ copied() ? '✔ Copied' : 'Copy JSON' }}</button>
+      <button type="button" (click)="toggleImport()">Paste JSON</button>
+    </div>
+  </form>
+
+  @if (importOpen()) {
+    <section class="card">
+      <h2>Paste JSON to fill the form</h2>
+      <textarea rows="10" placeholder='{ "InsClaimNo": "..." }'
+        [value]="importText()" (input)="importText.set($any($event.target).value)"></textarea>
+      @if (importError()) { <p class="error-text">{{ importError() }}</p> }
+      <div class="actions">
+        <button type="button" (click)="pasteFromClipboard()">Paste from clipboard</button>
+        <button type="button" class="primary" (click)="applyJson()" [disabled]="!importText().trim()">Apply to form</button>
+        <button type="button" (click)="toggleImport()">Cancel</button>
+      </div>
+    </section>
+  }
+
+  @if (showJson()) {
+    <section class="card"><h2>Request JSON</h2><pre>{{ payloadJson }}</pre></section>
+  }
+
+  @if (status()) {
+    <section class="card" [class.err]="isError()">
+      <h2>Response — {{ status() }}</h2>
+      <pre>{{ responseBody() }}</pre>
+    </section>
+  }
+</main>

@@ -1,0 +1,24 @@
+{
+  "/oem-claims-uat": {
+    "target": "https://webapps.iffcotokio.co.in",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/Kia": {
+    "target": "http://localhost:8080",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  },
+  "/visof-api": {
+    "target": "https://misp.kiasafety.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/visof-api": ""
+    },
+    "logLevel": "debug"
+  }
+
+}

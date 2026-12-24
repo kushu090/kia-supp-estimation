@@ -1,0 +1,57 @@
+<div class="page">
+  <!-- Left: brand panel -->
+  <aside class="hero">
+    <div class="hero-overlay">
+      <div class="logo">OEM Portal</div>
+      <div class="hero-text">
+        <h2>Smarter claims.<br />Faster repairs.</h2>
+        <p>Submit and track claim intimations, estimates, invoices and inspections in one place.</p>
+      </div>
+      <small>© 2026 IFFCO-TOKIO General Insurance</small>
+    </div>
+  </aside>
+
+  <!-- Right: sign-in -->
+  <main class="panel">
+    <form class="box" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="badge">🔐</div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to your OEM Claims Portal</p>
+
+      <label>
+        <span>Username</span>
+        <div class="field">
+          <i>👤</i>
+          <input formControlName="username" type="text" placeholder="Enter your username"
+                 autocomplete="username" autofocus />
+        </div>
+        @if (form.controls['username'].touched && form.controls['username'].invalid)  {
+          <small class="err">Username is required</small>
+        }
+      </label>
+
+      <label>
+        <span>Password</span>
+        <div class="field">
+          <i>🔑</i>
+          <input formControlName="password" [type]="showPwd() ? 'text' : 'password'"
+                 placeholder="Enter your password" autocomplete="current-password" />
+          <button type="button" class="eye" (click)="showPwd.set(!showPwd())">
+            {{ showPwd() ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        @if (form.controls['password'].touched && form.controls['password'].invalid) {
+          <small class="err">Password is required</small>
+        }
+      </label>
+
+      @if (error()) { <div class="alert">⚠️ {{ error() }}</div> }
+
+      <button type="submit" class="primary" [disabled]="loading()">
+        @if (loading()) { <span class="spinner"></span> Signing in… } @else { Sign in }
+      </button>
+
+      <p class="foot">Authorised users only. Activity may be monitored.</p>
+    </form>
+  </main>
+</div>
